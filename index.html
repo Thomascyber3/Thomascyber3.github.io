@@ -420,7 +420,49 @@ footer p{margin:0}
     </a>
   </div>
 </article>        
-        <article class="card"><div class="meta">CYOP 615 / CYOP 625</div><h3>Network protocol &amp; wireless analysis</h3><p>Analyzed TCP handshakes, windows, retransmissions, throughput, DNS, TLS and IEEE 802.11 wireless capture data.</p><p class="result"><b>Result:</b> Verified window scaling was not negotiated in a TCP trace and identified characteristics of a 2.4 GHz wireless capture.</p><div class="tags"><span class="tag">Wireshark</span><span class="tag">DNS</span><span class="tag">802.11</span><span class="tag">TLS 1.3</span></div><details><summary>Verification &amp; limitations</summary><p>Correlated observed packet and stream evidence. The TCP investigation did not establish a conclusive root cause for the reported performance issue.</p></details></article>
+
+<article class="card">
+  <div class="meta">CYOP 615 / CYOP 625</div>
+
+  <h3>Network Protocol &amp; Wireless Analysis</h3>
+
+  <p>Analyzed TCP handshakes, window sizes, retransmissions,
+  network throughput, and IEEE 802.11 wireless traffic
+  using Wireshark.</p>
+
+  <p class="result">
+    <b>Result:</b> Verified that TCP window scaling was not
+    negotiated, identified a suspected retransmission in
+    a separate TCP conversation, and confirmed wireless
+    operation on Channel 1 at 2412 MHz (2.4 GHz).
+  </p>
+
+  <div class="tags">
+    <span class="tag">Wireshark</span>
+    <span class="tag">TCP/IP</span>
+    <span class="tag">IEEE 802.11</span>
+    <span class="tag">Packet Analysis</span>
+    <span class="tag">Wireless Security</span>
+  </div>
+
+  <details>
+    <summary>Verification &amp; limitations</summary>
+    <p>Verified findings through packet inspection,
+    Wireshark Expert Information, throughput graphs,
+    and wireless frame analysis. Observed retransmissions
+    and throughput fluctuations do not independently
+    establish the cause of network performance issues.</p>
+  </details>
+
+  <div class="actions">
+    <a class="button"
+       href="https://github.com/Thomascyber3/network-protocol-wireless-analysis"
+       target="_blank"
+       rel="noopener noreferrer">
+       View Full Project &amp; Lab Evidence
+    </a>
+  </div>
+</article>
 
 <article class="card">
   <div class="meta">
