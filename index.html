@@ -251,7 +251,48 @@ footer p{margin:0}
     </a>
   </div>
 </article>        
-        <article class="card"><div class="meta">CYOP 605 · Unit 6</div><h3>Network defense &amp; detection engineering</h3><p>Investigated captured traffic for reconnaissance, potential command-and-control and DNS tunneling indicators. Created custom Snort rules.</p><p class="result"><b>Result:</b> Validated custom Snort 3 alerts against recorded training traffic.</p><div class="tags"><span class="tag">Wireshark</span><span class="tag">Snort 3</span><span class="tag">PCAP</span></div><details><summary>Verification &amp; limitations</summary><p>Compared packet patterns and distinguished scan activity from flooding. Proposed correlation of network and authentication observations in a defensive workflow.</p></details></article>
+<article class="card">
+  <div class="meta">CYOP 605 &amp; CYOP 625 · Unit 6</div>
+
+  <h3>Network Traffic Analysis &amp; Threat Detection</h3>
+
+  <p>Investigated network reconnaissance, potential
+  command-and-control traffic, DNS exfiltration,
+  lateral movement, and TCP performance using Wireshark.</p>
+
+  <p class="result">
+    <b>Result:</b> Identified six scanned destination ports,
+    verified TCP connection establishment, examined an
+    8,760-byte initial receive window, and identified
+    one unique suspected retransmitted packet.
+  </p>
+
+  <div class="tags">
+    <span class="tag">Wireshark</span>
+    <span class="tag">TCP/IP</span>
+    <span class="tag">DNS</span>
+    <span class="tag">SMB</span>
+    <span class="tag">PCAP</span>
+    <span class="tag">Threat Detection</span>
+  </div>
+
+  <details>
+    <summary>Verification &amp; limitations</summary>
+    <p>Analyzed packet captures, TCP flags, Expert
+    Information, and throughput graphs. Suspicious
+    traffic patterns do not independently establish
+    successful compromise or malicious activity.</p>
+  </details>
+
+  <div class="actions">
+    <a class="button"
+       href="https://github.com/Thomascyber3/network-traffic-analysis"
+       target="_blank"
+       rel="noopener noreferrer">
+       View Full Project &amp; Lab Evidence
+    </a>
+  </div>
+</article>        
         <article class="card"><div class="meta">CYOP 605 / CYOP 615</div><h3>Network &amp; web vulnerability assessment</h3><p>Enumerated services and assessed a deliberately vulnerable lab system; evaluated security alerts in a separate training web application.</p><p class="result"><b>Result:</b> Documented 34 open ports on the designated training host and 20 ZAP alerts on the training application.</p><div class="tags"><span class="tag">Nmap</span><span class="tag">OWASP ZAP</span><span class="tag">CVE research</span></div><details><summary>Verification &amp; limitations</summary><p>ZAP reported zero high, four medium and nine low alerts, with remaining alerts in other categories. Open ports and scanner alerts are not automatic proof of compromise.</p></details></article>
         <article class="card"><div class="meta">CYOP 635 · Project 3</div><h3>Linux kernel engineering &amp; verification</h3><p>Modified Ubuntu Azure kernel source, prepared build dependencies, generated packages and installed the modified kernel.</p><p class="result"><b>Result:</b> Built 11 Debian packages and verified boot into kernel 6.11.0-697-azure.</p><div class="tags"><span class="tag">Ubuntu Azure</span><span class="tag">dpkg</span><span class="tag">GRUB</span><span class="tag">LLVM</span></div><details><summary>Verification &amp; limitations</summary><p>Checked package output, boot entries and running kernel version. Boot verification does not prove the newly added system call was independently executed.</p></details></article>
         <article class="card"><div class="meta">CYOP 635 · Projects 1, 2 &amp; 4</div><h3>Secure coding &amp; low-level programming</h3><p>Developed and tested C and assembly programs involving memory safety, permissions, system calls and local network communication.</p><p class="result"><b>Result:</b> Verified that a bounded C input program accepted 15 characters and rejected over-length and EOF cases.</p><div class="tags"><span class="tag">C</span><span class="tag">GCC</span><span class="tag">NASM</span><span class="tag">GNU assembler</span></div><details><summary>Verification &amp; limitations</summary><p>Compiled with strict warning flags and validated expected exit statuses. Reviewed AI coding assistants and verified the ChatGPT-assisted implementation rather than assuming its correctness.</p></details></article>
