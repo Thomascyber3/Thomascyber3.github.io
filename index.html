@@ -175,7 +175,42 @@ footer p{margin:0}
       <h2>Selected projects &amp; hands-on labs</h2>
       <p class="section-intro">Completed UMGC coursework with documented results. Select a project's notes to see verification details and limitations.</p>
       <div class="grid two">
-        <article class="card"><div class="meta">CYOP 625 · Week 5</div><h3>Linux forensic data recovery</h3><p>Examined an E01 disk image using Kali Linux; compared file-system metadata recovery with signature-based carving.</p><p class="result"><b>Result:</b> Carved 1,081 image-format files: 938 JPEG, 18 GIF and 125 PNG.</p><div class="tags"><span class="tag">Foremost</span><span class="tag">Sleuth Kit</span><span class="tag">Kali Linux</span></div><details><summary>Verification &amp; limitations</summary><p>Default metadata recovery returned zero files. Verified carving counts using directories and audit output; counts do not establish uniqueness or prior deletion.</p></details></article>
+        <article class="card">
+  <div class="meta">CYOP 625 · Week 5</div>
+  <h3>Linux forensic data recovery</h3>
+
+  <p>Examined an E01 disk image using Kali Linux;
+  compared file-system metadata recovery with
+  signature-based carving.</p>
+
+  <p class="result">
+    <b>Result:</b> Carved 1,081 image-format files:
+    938 JPEG, 18 GIF and 125 PNG.
+  </p>
+
+  <div class="tags">
+    <span class="tag">Foremost</span>
+    <span class="tag">The Sleuth Kit</span>
+    <span class="tag">Kali Linux</span>
+  </div>
+
+  <details>
+    <summary>Verification &amp; limitations</summary>
+    <p>Default metadata recovery returned zero files.
+    Verified carving counts using directories and
+    audit output; counts do not establish uniqueness
+    or prior deletion.</p>
+  </details>
+
+  <div class="actions">
+    <a class="button"
+       href="https://github.com/Thomascyber3/linux-forensics-data-recovery"
+       target="_blank"
+       rel="noopener noreferrer">
+       View Full Project &amp; Lab Evidence
+    </a>
+  </div>
+</article>
         <article class="card"><div class="meta">CYOP 625 · Unit 4 &amp; process lab</div><h3>Windows artifact &amp; memory investigation</h3><p>Investigated user profiles, browser traces, USB artifacts and deleted-file entries; recovered unsaved text from the memory of a running Notepad process.</p><p class="result"><b>Result:</b> Identified three accounts, seven USB-related records and 2,774 deleted-file entries.</p><div class="tags"><span class="tag">Autopsy</span><span class="tag">HxD</span><span class="tag">UTF-16</span></div><details><summary>Verification &amp; limitations</summary><p>Corroborated selected artifacts and recovered a known phrase from process memory. These findings do not establish intentional misconduct or file transfer.</p></details></article>
         <article class="card"><div class="meta">CYOP 605 · Unit 6</div><h3>Network defense &amp; detection engineering</h3><p>Investigated captured traffic for reconnaissance, potential command-and-control and DNS tunneling indicators. Created custom Snort rules.</p><p class="result"><b>Result:</b> Validated custom Snort 3 alerts against recorded training traffic.</p><div class="tags"><span class="tag">Wireshark</span><span class="tag">Snort 3</span><span class="tag">PCAP</span></div><details><summary>Verification &amp; limitations</summary><p>Compared packet patterns and distinguished scan activity from flooding. Proposed correlation of network and authentication observations in a defensive workflow.</p></details></article>
         <article class="card"><div class="meta">CYOP 605 / CYOP 615</div><h3>Network &amp; web vulnerability assessment</h3><p>Enumerated services and assessed a deliberately vulnerable lab system; evaluated security alerts in a separate training web application.</p><p class="result"><b>Result:</b> Documented 34 open ports on the designated training host and 20 ZAP alerts on the training application.</p><div class="tags"><span class="tag">Nmap</span><span class="tag">OWASP ZAP</span><span class="tag">CVE research</span></div><details><summary>Verification &amp; limitations</summary><p>ZAP reported zero high, four medium and nine low alerts, with remaining alerts in other categories. Open ports and scanner alerts are not automatic proof of compromise.</p></details></article>
