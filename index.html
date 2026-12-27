@@ -292,7 +292,58 @@ footer p{margin:0}
        View Full Project &amp; Lab Evidence
     </a>
   </div>
-</article>        
+</article>    
+        <article class="card">
+  <div class="meta">CYOP 605 · Unit 6</div>
+
+  <h3>Intrusion Detection &amp; Detection Engineering</h3>
+
+  <p>Developed and validated custom Snort 3 detection
+  signatures for TCP reconnaissance-related traffic
+  and ICMP communication in a controlled laboratory.</p>
+
+  <p class="result">
+    <b>Result:</b> Successfully validated two custom
+    detection rules, generated 66 reconnaissance alerts,
+    and processed an additional capture containing
+    20,952 packets.
+  </p>
+
+  <div class="tags">
+    <span class="tag">Snort 3</span>
+    <span class="tag">Kali Linux</span>
+    <span class="tag">Wireshark</span>
+    <span class="tag">IDS</span>
+    <span class="tag">Detection Engineering</span>
+    <span class="tag">SOC</span>
+  </div>
+
+  <details>
+    <summary>Verification &amp; limitations</summary>
+    <p>Validated custom signatures against recorded
+    network traffic. Matching alerts do not independently
+    establish malicious activity. Additional detection
+    tuning would be required in production environments.</p>
+  </details>
+
+  <div class="actions">
+    <a class="button"
+       href="https://github.com/Thomascyber3/snort-intrusion-detection"
+       target="_blank"
+       rel="noopener noreferrer">
+       View Full Project &amp; Lab Evidence
+    </a>
+  </div>
+
+  <div class="actions">
+    <a class="button"
+       href="https://github.com/Thomascyber3/snort-intrusion-detection/blob/main/local.rules"
+       target="_blank"
+       rel="noopener noreferrer">
+       View Custom Snort Detection Rules
+    </a>
+  </div>
+</article>
         <article class="card"><div class="meta">CYOP 605 / CYOP 615</div><h3>Network &amp; web vulnerability assessment</h3><p>Enumerated services and assessed a deliberately vulnerable lab system; evaluated security alerts in a separate training web application.</p><p class="result"><b>Result:</b> Documented 34 open ports on the designated training host and 20 ZAP alerts on the training application.</p><div class="tags"><span class="tag">Nmap</span><span class="tag">OWASP ZAP</span><span class="tag">CVE research</span></div><details><summary>Verification &amp; limitations</summary><p>ZAP reported zero high, four medium and nine low alerts, with remaining alerts in other categories. Open ports and scanner alerts are not automatic proof of compromise.</p></details></article>
         <article class="card"><div class="meta">CYOP 635 · Project 3</div><h3>Linux kernel engineering &amp; verification</h3><p>Modified Ubuntu Azure kernel source, prepared build dependencies, generated packages and installed the modified kernel.</p><p class="result"><b>Result:</b> Built 11 Debian packages and verified boot into kernel 6.11.0-697-azure.</p><div class="tags"><span class="tag">Ubuntu Azure</span><span class="tag">dpkg</span><span class="tag">GRUB</span><span class="tag">LLVM</span></div><details><summary>Verification &amp; limitations</summary><p>Checked package output, boot entries and running kernel version. Boot verification does not prove the newly added system call was independently executed.</p></details></article>
         <article class="card"><div class="meta">CYOP 635 · Projects 1, 2 &amp; 4</div><h3>Secure coding &amp; low-level programming</h3><p>Developed and tested C and assembly programs involving memory safety, permissions, system calls and local network communication.</p><p class="result"><b>Result:</b> Verified that a bounded C input program accepted 15 characters and rejected over-length and EOF cases.</p><div class="tags"><span class="tag">C</span><span class="tag">GCC</span><span class="tag">NASM</span><span class="tag">GNU assembler</span></div><details><summary>Verification &amp; limitations</summary><p>Compiled with strict warning flags and validated expected exit statuses. Reviewed AI coding assistants and verified the ChatGPT-assisted implementation rather than assuming its correctness.</p></details></article>
