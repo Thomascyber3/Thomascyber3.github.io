@@ -154,6 +154,142 @@ header {
 footer {
   background: #121114;
 }
+  
+/* MODERN CYBERSECURITY PORTFOLIO ENHANCEMENTS */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Animated hero background container */
+.cyber-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 80% 35%,
+            rgba(165, 18, 45, 0.22),
+            transparent 55%
+        ),
+        #101014;
+}
+
+#cyber-network {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.55;
+}
+
+/* Modern glass-effect project cards */
+.cyber-project-card {
+    background: linear-gradient(
+        145deg,
+        rgba(32, 28, 36, 0.95),
+        rgba(18, 18, 24, 0.95)
+    );
+    border: 1px solid rgba(193, 30, 55, 0.25);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Crimson glow on hover */
+.cyber-project-card:hover,
+.cyber-project-card:focus-within {
+    transform: translateY(-5px);
+    border-color: #E43C59;
+    box-shadow: 0 10px 32px rgba(193, 30, 55, 0.20);
+}
+
+/* Modern button hover */
+.button {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(193, 30, 55, 0.25);
+}
+
+/* Scroll reveal animation */
+.cyber-visible {
+    animation: cyberReveal 0.65s ease both;
+}
+
+@keyframes cyberReveal {
+    from {
+        opacity: 0.25;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Project category filter buttons */
+.cyber-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 28px;
+}
+
+.cyber-filter {
+    background: #19191F;
+    color: #f5f5f7;
+    padding: 10px 17px;
+    border: 1px solid #65303D;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.cyber-filter:hover,
+.cyber-filter[aria-pressed="true"] {
+    background: #A51E35;
+    border-color: #E43C59;
+}
+
+.cyber-project-card[hidden] {
+    display: none !important;
+}
+
+/* Keyboard navigation */
+.cyber-filter:focus-visible,
+.button:focus-visible {
+    outline: 2px solid #FF8094;
+    outline-offset: 4px;
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .cyber-project-card,
+    .button {
+        transition: none;
+        transform: none !important;
+    }
+
+    .cyber-visible {
+        animation: none;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -209,10 +345,10 @@ footer {
   </div>
 
   <div class="container metrics" aria-label="Documented academic work">
-    <div class="metric"><strong>46</strong><span>Academic artifacts reviewed</span></div>
-    <div class="metric"><strong>9</strong><span>Cybersecurity courses represented</span></div>
-    <div class="metric"><strong>1,081</strong><span>Image-format files carved in a forensic lab</span></div>
-    <div class="metric"><strong>11</strong><span>Debian packages built in a kernel lab</span></div>
+    <div class="metric"><strong data-cyber-count="46">46</strong><span>Academic artifacts reviewed</span></div>
+<div class="metric"><strong data-cyber-count="9">9</strong><span>Cybersecurity courses represented</span></div>
+<div class="metric"><strong data-cyber-count="1081">1,081</strong><span>Image-format files carved in a forensic lab</span></div>
+<div class="metric"><strong data-cyber-count="11">11</strong><span>Debian packages built in a kernel lab</span></div>
   </div>
 
   <section class="content" id="documents">
@@ -649,5 +785,308 @@ footer {
   </section>
 </main>
 <footer><div class="container"><p>© 2026 Thomas R. Taylor Jr. · Personal cybersecurity portfolio</p></div></footer>
+  
+<script>
+(() => {
+    const heading = document.querySelector("h1");
+    const hero = heading?.closest("section, header");
+
+    if (!hero) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    hero.classList.add("cyber-hero");
+
+    const canvas = document.createElement("canvas");
+    canvas.id = "cyber-network";
+    canvas.setAttribute("aria-hidden", "true");
+    hero.prepend(canvas);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let visible = true;
+
+    const particles = Array.from({ length: 35 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        phase: Math.random() * Math.PI * 2
+    }));
+
+    function resize() {
+        width = hero.clientWidth;
+        height = hero.clientHeight;
+
+        const dpr = Math.min(
+            window.devicePixelRatio || 1, 2
+        );
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw(time = 0) {
+        ctx.clearRect(0, 0, width, height);
+
+        const points = particles.map(p => ({
+            x: p.x * width +
+                Math.sin(time * 0.0002 + p.phase) * 18,
+
+            y: p.y * height +
+                Math.cos(time * 0.00015 + p.phase) * 18
+        }));
+
+        points.forEach((p, i) => {
+            for (let j = i + 1; j < points.length; j++) {
+                const next = points[j];
+
+                const distance = Math.hypot(
+                    p.x - next.x,
+                    p.y - next.y
+                );
+
+                if (distance < 145) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(next.x, next.y);
+
+                    ctx.strokeStyle =
+                        `rgba(220,45,75,${0.28 *
+                        (1 - distance / 145)})`;
+
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+            ctx.fillStyle = "#E43C59";
+            ctx.fill();
+        });
+    }
+
+    function animate(time) {
+        frame = 0;
+
+        if (!visible || document.hidden) return;
+
+        draw(time);
+        frame = requestAnimationFrame(animate);
+    }
+
+    function updateAnimation() {
+        if (reducedMotion) {
+            draw();
+            return;
+        }
+
+        if (visible && !document.hidden && !frame) {
+            frame = requestAnimationFrame(animate);
+        } else if ((!visible || document.hidden) && frame) {
+            cancelAnimationFrame(frame);
+            frame = 0;
+        }
+    }
+
+    resize();
+    draw();
+
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(() => {
+            resize();
+            draw();
+        }).observe(hero);
+    } else {
+        window.addEventListener("resize", () => {
+            resize();
+            draw();
+        });
+    }
+
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver(entries => {
+            visible = entries[0].isIntersecting;
+            updateAnimation();
+        }).observe(hero);
+    }
+
+    document.addEventListener(
+        "visibilitychange", updateAnimation
+    );
+
+    updateAnimation();
+})();
+</script>
+
+<script>
+(() => {
+    const heading = [...document.querySelectorAll("h2")]
+        .find(h => /selected projects.*hands.on labs/i
+        .test(h.textContent));
+
+    if (!heading) return;
+
+    const section = heading.closest("section");
+
+    if (!section) return;
+
+    const titles = [...section.querySelectorAll("h3")];
+
+    const cards = [...new Set(titles.map(title => {
+        let card = title.closest(
+            "article, .project-card, [data-cyber-project]"
+        );
+
+        if (!card || !section.contains(card)) {
+            card = title.parentElement;
+
+            while (
+                card.parentElement &&
+                card.parentElement !== section &&
+                card.parentElement.querySelectorAll("h3")
+                    .length === 1
+            ) {
+                card = card.parentElement;
+            }
+        }
+
+        return card;
+    }))].filter(card =>
+        card && card.querySelectorAll("h3").length === 1
+    );
+
+    // Safely skip if the expected project layout differs.
+    if (cards.length !== 10) return;
+
+    cards.forEach(card => {
+        card.classList.add("cyber-project-card");
+    });
+
+    const categories = {
+        "All Projects": /.*/,
+        "Digital Forensics": /forensic|memory analysis/i,
+        "Network Defense": /network|intrusion/i,
+        "Vulnerability Management": /vulnerability/i,
+        "Cloud Security": /azure|cloud/i,
+        "Systems & Coding": /kernel|secure coding/i,
+        "GRC & Incident Response": /incident response|risk management/i
+    };
+
+    const filters = document.createElement("div");
+    filters.className = "cyber-filters";
+    filters.setAttribute("role", "group");
+    filters.setAttribute("aria-label", "Filter projects");
+
+    Object.entries(categories).forEach(
+        ([label, pattern], index) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "cyber-filter";
+        button.textContent = label;
+
+        button.setAttribute(
+            "aria-pressed",
+            index === 0 ? "true" : "false"
+        );
+
+        button.addEventListener("click", () => {
+            filters.querySelectorAll("button")
+                .forEach(btn => btn.setAttribute(
+                    "aria-pressed", "false"
+                ));
+
+            button.setAttribute("aria-pressed", "true");
+
+            cards.forEach(card => {
+                const title =
+                    card.querySelector("h3").textContent;
+
+                card.hidden = !pattern.test(title);
+            });
+        });
+
+        filters.appendChild(button);
+    });
+
+    heading.after(filters);
+})();
+</script>
+
+<script>
+(() => {
+    if (
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches ||
+        !("IntersectionObserver" in window)
+    ) return;
+
+    const elements = document.querySelectorAll(
+        "section h2, .cyber-project-card"
+    );
+
+    const observer = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add(
+                        "cyber-visible"
+                    );
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12 }
+    );
+
+    elements.forEach(element => observer.observe(element));
+})();
+</script>
+<script>
+document.querySelectorAll('[data-cyber-count]').forEach(counter => {
+    const target = Number(counter.dataset.cyberCount);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        counter.textContent = target.toLocaleString();
+        return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            const duration = 1800;
+            const start = performance.now();
+
+            function animate(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const value = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+
+                counter.textContent = value.toLocaleString();
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                }
+            }
+
+            requestAnimationFrame(animate);
+            observer.unobserve(counter);
+        });
+    }, { threshold: 0.4 });
+
+    observer.observe(counter);
+});
+</script>
 </body>
 </html>
