@@ -789,7 +789,7 @@ html {
 <script>
 (() => {
     const heading = document.querySelector("h1");
-    const hero = heading?.closest("section, header");
+    const hero = document.querySelector(".hero");
 
     if (!hero) return;
 
