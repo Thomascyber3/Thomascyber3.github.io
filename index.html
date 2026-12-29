@@ -397,6 +397,54 @@ section.content h2 {
         backdrop-filter: none;
     }
 }
+  /* Animated cybersecurity section dividers */
+
+section.content {
+    position: relative;
+}
+
+section.content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #79001C,
+        #FF315B,
+        #E8E8E8,
+        #FF315B,
+        #79001C,
+        transparent
+    );
+
+    background-size: 200% 100%;
+    animation: cyberFlow 7s linear infinite;
+    box-shadow: 0 0 12px rgba(220, 20, 60, 0.45);
+    pointer-events: none;
+}
+
+@keyframes cyberFlow {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: 0% 0;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    section.content::before {
+        animation: none;
+    }
+}
 </style>
 </head>
 <body>
