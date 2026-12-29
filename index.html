@@ -670,6 +670,74 @@ section.content::before {
         transition: none;
     }
 }
+  /* Digital cybersecurity scanning effect */
+
+.cyber-tool {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Scanner light */
+
+.cyber-tool::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+
+    width: 65%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(220, 20, 60, 0.08),
+        rgba(255, 80, 110, 0.35),
+        rgba(220, 20, 60, 0.08),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    pointer-events: none;
+    opacity: 0;
+}
+
+/* Activate scanning when hovering */
+
+.cyber-tool:hover::after {
+    animation: cyberScan 1.4s ease-in-out;
+}
+
+/* Scanner movement */
+
+@keyframes cyberScan {
+    0% {
+        left: -100%;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 150%;
+        opacity: 0;
+    }
+}
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .cyber-tool:hover::after {
+        animation: none;
+        opacity: 0;
+    }
+}
 </style>
 </head>
 <body>
