@@ -738,6 +738,134 @@ section.content::before {
         opacity: 0;
     }
 }
+  /* Premium research and contact glass panels */
+
+#research .container,
+#contact .container.contact {
+
+    background: linear-gradient(
+        145deg,
+        rgba(35, 22, 32, 0.88),
+        rgba(16, 16, 22, 0.82)
+    );
+
+    border: 1px solid rgba(220, 20, 60, 0.28);
+    border-radius: 20px;
+
+    padding: clamp(24px, 4vw, 45px);
+    box-sizing: border-box;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.30),
+        0 0 25px rgba(220, 20, 60, 0.08);
+}
+
+/* Balanced contact section layout */
+
+#contact .container.contact {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+/* Contact information styling */
+
+#contact .contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#contact .contact-list li {
+    position: relative;
+    padding: 16px 12px 16px 54px;
+    border-bottom: 1px solid rgba(220, 20, 60, 0.20);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    transition: background 0.3s ease;
+}
+
+#contact .contact-list li:hover {
+    background: rgba(220, 20, 60, 0.07);
+}
+
+/* Illuminated contact icons */
+
+#contact .contact-list li::before {
+    position: absolute;
+    left: 5px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(185, 28, 54, 0.15);
+    border: 1px solid rgba(220, 20, 60, 0.35);
+    border-radius: 8px;
+
+    color: #FF607F;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* Individual contact symbols */
+
+#contact .contact-list li:nth-child(1)::before {
+    content: "\2709";
+}
+
+#contact .contact-list li:nth-child(2)::before {
+    content: "\260E";
+}
+
+#contact .contact-list li:nth-child(3)::before {
+    content: "in";
+}
+
+#contact .contact-list li:nth-child(4)::before {
+    content: "\2316";
+}
+
+/* Research heading hover effect */
+
+#research h3 {
+    transition: color 0.3s ease;
+}
+
+#research h3:hover {
+    color: #FF607F;
+}
+
+/* Mobile optimization */
+
+@media (max-width: 768px) {
+    #contact .container.contact {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    #research .container,
+    #contact .container.contact {
+        padding: 24px;
+        backdrop-filter: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #contact .contact-list li,
+    #research h3 {
+        transition: none;
+    }
+}
 </style>
 </head>
 <body>
