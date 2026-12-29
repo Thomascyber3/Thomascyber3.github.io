@@ -589,6 +589,87 @@ section.content::before {
             0 0 25px rgba(220, 20, 60, 0.20);
     }
 }
+  /* Floating back-to-top button */
+
+#back-to-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        145deg, #B91C36, #720019
+    );
+
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: bold;
+
+    border: 1px solid #F04A67;
+    border-radius: 14px;
+
+    box-shadow: 0 0 20px rgba(220, 20, 60, 0.35);
+
+    cursor: pointer;
+    z-index: 999;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Show button when scrolling */
+
+#back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Hover animation */
+
+#back-to-top:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 0 30px rgba(220, 20, 60, 0.65);
+}
+
+/* Keyboard accessibility */
+
+#back-to-top:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 768px) {
+    #back-to-top {
+        bottom: 18px;
+        right: 18px;
+        width: 46px;
+        height: 46px;
+    }
+}
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    #back-to-top {
+        transition: none;
+    }
+}
 </style>
 </head>
 <body>
@@ -1557,6 +1638,45 @@ document.querySelectorAll('[data-cyber-count]').forEach(counter => {
         card.addEventListener("pointerleave", resetTilt);
         card.addEventListener("pointercancel", resetTilt);
     });
+})();
+</script>
+  <script>
+(() => {
+    const backToTop = document.createElement("button");
+
+    backToTop.id = "back-to-top";
+    backToTop.type = "button";
+    backToTop.innerHTML = "&#8593;";
+    backToTop.setAttribute("aria-label", "Back to top");
+    backToTop.title = "Back to top";
+
+    document.body.appendChild(backToTop);
+
+    function updateButton() {
+        backToTop.classList.toggle(
+            "show",
+            window.scrollY > 400
+        );
+    }
+
+    window.addEventListener(
+        "scroll",
+        updateButton,
+        { passive: true }
+    );
+
+    backToTop.addEventListener("click", () => {
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        window.scrollTo({
+            top: 0,
+            behavior: reducedMotion ? "instant" : "smooth"
+        });
+    });
+
+    updateButton();
 })();
 </script>
 </body>
